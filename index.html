@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Kalkulator Angsuran dengan Bunga</title>
+<style>
+  body {
+    font-family: 'Segoe UI', Arial, sans-serif;
+    background: #0f172a;
+    color: #e2e8f0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 40px 20px;
+  }
+
+  h2 {
+    color: #38bdf8;
+    margin-bottom: 10px;
+  }
+
+  .card {
+    background: #1e293b;
+    padding: 20px 25px;
+    border-radius: 12px;
+    max-width: 420px;
+    width: 100%;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+  }
+
+  label {
+    display: block;
+    margin-bottom: 6px;
+    color: #cbd5e1;
+  }
+
+  input {
+    width: 100%;
+    padding: 10px;
+    margin-bottom: 15px;
+    border: none;
+    border-radius: 6px;
+    background: #334155;
+    color: #fff;
+    font-size: 15px;
+  }
+
+  button {
+    background: #38bdf8;
+    color: #0f172a;
+    font-weight: 600;
+    border: none;
+    padding: 10px 15px;
+    border-radius: 8px;
+    cursor: pointer;
+    width: 100%;
+    font-size: 16px;
+  }
+
+  button:hover {
+    background: #0ea5e9;
+  }
+
+  .result {
+    margin-top: 18px;
+    background: #0f172a;
+    border-radius: 8px;
+    padding: 12px 16px;
+    line-height: 1.7;
+  }
+
+  .result span {
+    color: #facc15;
+    font-weight: bold;
+  }
+</style>
+</head>
+<body>
+
+<h2>Kalkulator Angsuran dengan Bunga</h2>
+<div class="card">
+  <label>Harga Mobil (OTR / Rp)</label>
+  <input type="number" id="otr" value="240000000">
+
+  <label>Down Payment (DP / Rp)</label>
+  <input type="number" id="dp" value="48000000">
+
+  <label>Jangka Waktu (bulan)</label>
+  <input type="number" id="bulan" value="18">
+
+  <button onclick="hitungAngsuran()">Hitung Angsuran</button>
+
+  <div id="hasil" class="result" style="display:none;"></div>
+</div>
+
+<script>
+function hitungAngsuran() {
+  const otr = parseFloat(document.getElementById("otr").value);
+  const dp = parseFloat(document.getElementById("dp").value);
+  const bulan = parseInt(document.getElementById("bulan").value);
+
+  if (isNaN(otr) || isNaN(dp) || isNaN(bulan) || bulan <= 0) {
+    alert("Isi semua data dengan benar");
+    return;
+  }
+
+  const pokokUtang = otr - dp;
+
+  let bunga = 0;
+  if (bulan <= 12) bunga = 12;
+  else if (bulan > 12 && bulan <= 24) bunga = 14;
+  else if (bulan > 24) bunga = 16.5;
+
+  const totalBayar = pokokUtang + (pokokUtang * bunga / 100);
+  const angsuranPerBulan = totalBayar / bulan;
+
+  const hasilDiv = document.getElementById("hasil");
+  hasilDiv.style.display = "block";
+  hasilDiv.innerHTML = `
+    <b>Hasil Perhitungan:</b><br>
+    Harga Mobil (OTR): <span>Rp${otr.toLocaleString('id-ID')}</span><br>
+    Down Payment (DP): <span>Rp${dp.toLocaleString('id-ID')}</span><br>
+    Pokok Utang: <span>Rp${pokokUtang.toLocaleString('id-ID')}</span><br>
+    Jangka Waktu: <span>${bulan} bulan</span><br>
+    Bunga: <span>${bunga}%</span><br><br>
+    <b>Angsuran per Bulan: <span>Rp${angsuranPerBulan.toLocaleString('id-ID')}</span></b>
+  `;
+}
+</script>
+
+</body>
+</html>
